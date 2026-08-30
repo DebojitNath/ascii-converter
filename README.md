@@ -42,8 +42,3 @@ python -m http.server 3000
 
 ---
 
-## 🌐 Deploy to Vercel
-
-```bash
-npx vercel --prod
-```
