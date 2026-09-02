@@ -713,14 +713,40 @@
         // Export HTML
         downloadHtmlBtn.addEventListener('click', () => {
             const theme = themeSelect.value;
+            let preColor = '#00f0ff';
+            let preShadow = '0 0 5px rgba(0,240,255,0.4)';
+            let bodyBg = '#0c0f14';
+            let preBg = '#000';
+            let preBoxShadow = '0 0 20px rgba(0,240,255,0.2)';
+            
+            if (theme === 'theme-cyber-green') {
+                preColor = '#00ff88';
+                preShadow = '0 0 5px rgba(0,255,136,0.4)';
+                preBoxShadow = '0 0 20px rgba(0,255,136,0.2)';
+            } else if (theme === 'theme-amber-crt') {
+                preColor = '#ffb000';
+                preShadow = '0 0 5px rgba(255,176,0,0.4)';
+                preBoxShadow = '0 0 20px rgba(255,176,0,0.2)';
+            } else if (theme === 'theme-monochrome') {
+                preColor = '#ffffff';
+                preShadow = '0 0 3px rgba(255,255,255,0.2)';
+                preBoxShadow = '0 0 20px rgba(255,255,255,0.1)';
+            } else if (theme === 'theme-light') {
+                preColor = '#111111';
+                preShadow = 'none';
+                bodyBg = '#e0e0e0';
+                preBg = '#f5f5f7';
+                preBoxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            }
+
             const content = `<!DOCTYPE html>
 <html>
 <head>
     <meta charset="utf-8">
     <title>ASCII Art Export</title>
     <style>
-        body { margin: 0; padding: 2rem; background: #0c0f14; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: monospace; }
-        pre { color: #00f0ff; font-size: ${fontSizeSlider.value}px; line-height: ${fontSizeSlider.value}px; white-space: pre; background: #000; padding: 20px; border-radius: 8px; box-shadow: 0 0 20px rgba(0,240,255,0.2); }
+        body { margin: 0; padding: 2rem; background: ${bodyBg}; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: monospace; }
+        pre { color: ${preColor}; text-shadow: ${preShadow}; font-size: ${fontSizeSlider.value}px; line-height: ${fontSizeSlider.value}px; white-space: pre; background: ${preBg}; padding: 20px; border-radius: 8px; box-shadow: ${preBoxShadow}; }
     </style>
 </head>
 <body>
